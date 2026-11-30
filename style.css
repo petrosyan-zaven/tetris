@@ -1,0 +1,85 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.title {
+    text-align: center;
+    font-size: 36px;
+}
+
+#game-box {
+    width: 920px;
+    margin: 50px auto;
+    position: absolute;
+    left: calc(50% - 480px);
+}
+
+.buttons {
+    width: calc(100% - 40px);
+    height: 220px;
+    z-index: 10;
+    position: relative;
+    left: 40px;
+    top: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.smol-btn-box {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.sBtn {
+   
+    width: 80px;
+    height: 40px;
+    font-size: 20px;
+    border-radius: 10px;
+    background-color: yellow !important;
+}
+
+.trbl {
+    width: 80px;
+    height: 80px;
+    background-color: yellow;
+    border-radius: 50%;
+}
+
+.control-btn {
+
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.left {
+  
+    display: flex;
+
+    justify-content: space-between;
+    justify-self: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 200px;
+    height: 200px;
+    rotate: 45deg;
+}
+
+#space-btn {
+    margin-top: 20px;
+    width: 120px;
+    height: 120px;
+    background: yellow;
+    border-radius: 50%;
+}
+
+canvas {
+    border-radius: 30px;
+}

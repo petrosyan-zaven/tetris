@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+    <title>Tetris GAme</title>
+</head>
+
+<body>
+    <h1 class="title">teteris</h1>
+    <div id="game-box" class="game-box">
+        <div class="buttons">
+            <div class="smol-btn-box">
+                <button id="res-btn" class="sBtn">res</button>
+                <button id="resetScore-btn" class="sBtn">r / s</button>
+                <button id="speedM-btn" class="sBtn">speed-</button>
+                <button id="speedP-btn" class="sBtn">speed+</button>
+                <button id="stop-btn" class="sBtn">stop</button>
+
+            </div>
+            <div class="control-btn">
+                <div class="left">
+                    <button id="t-btn" class="trbl"></button>
+                    <button id="r-btn" class="trbl"></button>
+                    <button id="l-btn" class="trbl"></button>
+                    <button id="b-btn" class="trbl"></button>
+                </div>
+                <div class="right">
+                    <button id="space-btn"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="elements.js"></script>
+    <script src="controlFunctions.js"></script>
+    <script src="utils.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
