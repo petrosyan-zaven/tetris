@@ -318,8 +318,8 @@ class Element {
     }
 
     if (!this.canMove) {
-      gameState.isNextElTime = !gameState.isNextElTime;
-      let newElement = new Element(
+        gameState.isNextElTime = !gameState.isNextElTime;
+        let newElement = new Element(
         gameSetings.startX,
         gameSetings.startY,
         this.type,

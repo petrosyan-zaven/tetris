@@ -3,7 +3,7 @@ const nextElementBoard = [];
 const elementsArr = [];
 const elemTypes = ["line", "cub", "element_Z", "element_T", "super"];
 let removedLines = [];
-
+let gameElementArr = [];
 
 const gamePlayParams = {
   borderX: 80,
@@ -59,14 +59,16 @@ const animationControl = {
 };
 
 const gameState = {
+  isOne: false,
   isEnd : false,
   isMoved: false,
   isPausa: false,
   isBlockElement: false,
   isNextElTime: true,
+  isRestart: false,
 }
 
-
+let isNextBlockElement = false;
 crateElements();
 
 let element = 0;
@@ -76,7 +78,7 @@ let topScore = getTopScore() ?? 0;
 
 let isKeyPressed = false;
 
-let gameElementArr = [];
+
 
 let activElement = Math.floor(Math.random() * (elementsArr.length - 1));
 let nextElement = Math.floor(Math.random() * (elementsArr.length - 1));
@@ -85,7 +87,6 @@ let previousY = 0;
 
 gameElementArr.push(activElement, nextElement);
 
-let superRemoveTriggered = false;
 
 let isRight = false;
 let isLeft = false;
@@ -103,63 +104,7 @@ let addSpeedTime = 5;
 addScore();
 
 
-// REMOVE COMPLETED LINES
-function removeLine(board) {
-  if (animationControl.animationState !== "idle") return;
 
-  removedLines = [];
-
-  for (let y = board.length - 1; y >= 1; y -= 2) {
-    let count = 0;
-
-    for (let x = 0; x < board[y].length; x += 2) {
-      if (board[y][x] == 1) {
-        count += 2;
-      }
-    }
-
-    if (count === board[y].length) {
-      removedLines.push((y - 1) / 2);
-    }
-  }
-
-  if (removedLines.length > 0) {
-    // CLEAR COMPLETED LINES
-    removedLines.forEach((p) => {
-      addScore();
-
-      board[p * 2].fill(0);
-      board[p * 2 + 1].fill(0);
-    });
-
-    animationControl.animationState = "clearing";
-    animationControl.animationStep = 0;
-  }
-}
-
-function extraRemove(board) {
-  if (animationControl.animationState !== "idle") return;
-  if(previousY <= 0) return
-  removedLines = [];
-
-  let p = Math.round(previousY / 2);
-
-  if (p >= 0 && p <= (board.length - 1) / 2) {
-    removedLines.push(p, p - 1);
-  }
-
-  if (removedLines.length >= 0) {
-    removedLines.forEach((p) => {
-      addScore();
-
-      board[p * 2].fill(0);
-      board[p * 2 + 1].fill(0);
-    });
-
-    animationControl.animationState = "clearing";
-    animationControl.animationStep = 0;
-  }
-}
 
 // START FALLING ANIMATION
 function startFalling(board) {
@@ -224,7 +169,6 @@ function setup() {
 // DRAW
 function draw() {
   background("#000")
-    
   gameManagement();
 
   if(scoreValue >= addSpeedTime) {
@@ -271,60 +215,112 @@ function draw() {
 
     element = gameElementArr[1];
     nextElement = gameElementArr[0];
-    gameState.isMoved = false;
 
-    showNexElement();
+   
   }
 
-  checkEnd();
+  if(gameState.isOne &&  !gameState.isRestart) {
+    showNexElement();
+    checkEnd();
+   }
+  
 }
 
-// CHECK GAME END AND MOVE ELEMENT
+let t = false
+
 function checkEnd() {
   if (gameState.isEnd) {
     noLoop();
-    console.log("end");
-
     saveScore(scoreValue);
-    animationControl.speed
     return;
   }
-  if (gameState.isBlockElement) {
+
+  if (gameState.isBlockElement && elementsArr[nextElement].type !== "super" && t  ) {
     elementsArr[nextElement].index = 2;
     gameState.isBlockElement = false;
+    t = false
   }
 
-  elementsArr[element].move();
-
+  if (!gameState.isRestart) {
+    elementsArr[element].move();
+  }
 }
-
 
 function choseElement() {
   sCount++;
   elCount++;
 
-  let nextElem = Math.floor(Math.random() * elementsArr.length);
-  if (elementsArr[nextElem].type == "super" && sCount < 5) {
-    sCount--;
-    choseElement();
-  } else if (gameState.isBlockElement && blockElem == nextElem) {
-    console.log("hi");
-    isBlock = true;
+  let nextElem;
+  
+  do {
+    nextElem = Math.floor(Math.random() * elementsArr.length);
+  } while (elementsArr[nextElem].type === "super" && sCount < 5);
+ if (gameState.isBlockElement && nextElem === blockElem ) {
     gameState.isBlockElement = false;
+    t = true;
   } else {
-    if (elementsArr[nextElem].type == "super") {
-      sCount = 0;
-    }
+    if (elementsArr[nextElem].type === "super" ) sCount = 0;
     gameElementArr.unshift(nextElem);
     gameElementArr.pop();
   }
+
   if (elCount > 6 && !gameState.isBlockElement) {
     elCount = 0;
     makeElementBlock();
   }
 }
 
+
 function makeElementBlock() {
   blockElem = Math.floor(Math.random() * (elemTypes.length - 2));
   gameState.isBlockElement = true;
 }
+// CHECK GAME END AND MOVE ELEMENT
+// function checkEnd() {
+//   if (gameState.isEnd) {
+//     noLoop();
+//     console.log("end");
+
+//     saveScore(scoreValue);
+//     animationControl.speed
+//     return;
+//   }
+//   if (gameState.isBlockElement && elementsArr[nextElement].type != "super") {
+//     elementsArr[nextElement].index = 2;
+//     gameState.isBlockElement = false;
+//   }
+
+//   if(!gameState.isRestart) {
+//     elementsArr[element].move();
+//   }
+
+// }
+
+
+// function choseElement() {
+//   sCount++;
+//   elCount++;
+
+//   let nextElem = Math.floor(Math.random() * elementsArr.length);
+//   if (elementsArr[nextElem].type == "super" && sCount < 5) {
+//     sCount--;
+//     choseElement();
+//   } else if (gameState.isBlockElement && blockElem == nextElem) {
+//     gameState.isBlockElement = false;
+//   } else {
+//     if (elementsArr[nextElem].type == "super") {
+//       sCount = 0;
+//     }
+//     gameElementArr.unshift(nextElem);
+//     gameElementArr.pop();
+//   }
+//   if (elCount > 6 && !gameState.isBlockElement) {
+//     elCount = 0;
+//     makeElementBlock();
+//   }
+// }
+
+// function makeElementBlock() {
+//   blockElem = Math.floor(Math.random() * (elemTypes.length - 2));
+//   gameState.isBlockElement = true;
+// }

@@ -11,8 +11,9 @@
 
 #game-box {
     width: 920px;
-    margin: 50px auto;
+    margin: 0px auto;
     position: absolute;
+    bottom:400px;
     left: calc(50% - 480px);
 }
 
