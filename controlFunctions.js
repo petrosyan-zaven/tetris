@@ -10,63 +10,67 @@ const resBtn = document.getElementById("res-btn");
 const stopBtn = document.getElementById("stop-btn");
 const startBtn = document.getElementById("start");
 
-
-
 stopBtn.addEventListener("click", stop);
 resBtn.addEventListener("click", restart);
 spaceBtn.addEventListener("click", changePosition);
 
-startBtn.addEventListener("click", () => {
+startBtn.addEventListener("click", (e) => {
   gameState.isOne = !gameState.isOne;
-  if(gameState.isOne) {
-    start()
+  if (gameState.isOne) {
+    start();
   } else {
-    end()
+    end();
   }
-})
+  e.currentTarget.blur();
+});
 
-resScoreBtn.addEventListener("click", () => {
+resScoreBtn.addEventListener("click", (e) => {
   localStorage.removeItem("topScore");
   topScore = 0;
+  e.currentTarget.blur();
 });
 
-speedPBtn.addEventListener("click", () => {
+speedPBtn.addEventListener("click", (e) => {
   frameRate(animationControl.speed++);
+  e.currentTarget.blur();
 });
 
-speedMBtn.addEventListener("click", () => {
-  if(animationControl.speed > minSpeed ) {
+speedMBtn.addEventListener("click", (e) => {
+  if (animationControl.speed > minSpeed) {
     frameRate(animationControl.speed--);
   }
+  e.currentTarget.blur();
 });
 
-rightBtn.addEventListener("click", () => {
+rightBtn.addEventListener("click", (e) => {
   elementsArr[element].right();
+  e.currentTarget.blur();
 });
 
-leftBtn.addEventListener("click", () => {
+leftBtn.addEventListener("click", (e) => {
   elementsArr[element].left();
+  e.currentTarget.blur();
 });
 
-bottomBtn.addEventListener("mousedown", () => {
-  keyIsDown = true;
+bottomBtn.addEventListener("mousedown", (e) => {
+  gameState.keyIsDown = true;
+  e.currentTarget.blur();
 });
 bottomBtn.addEventListener("mouseup", () => {
-  keyIsDown = false;
+  gameState.keyIsDown = false;
 });
-
 
 function gameManagement() {
   if (animationControl.animationState !== "idle") {
     return;
   }
-  if (isRight) {
+  if (gameState.isRight) {
     elementsArr[element].right();
-  } else if (isLeft) {
+  } else if (gameState.isLeft) {
     elementsArr[element].left();
   }
 
-  if (keyIsDown) {
+  if (gameState.keyIsDown) {
     frameRate(animationControl.speed + 10);
   } else {
     animationControl.speed - 10;
@@ -74,15 +78,14 @@ function gameManagement() {
   }
 }
 
-
 function keyPressed() {
   if (keyCode == 80) {
     stop();
   }
   if (keyCode == 39) {
-    isRight = true;
+    gameState.isRight = true;
   } else if (keyCode == 37) {
-    isLeft = true;
+    gameState.isLeft = true;
   }
 
   if (keyCode == 32) {
@@ -90,19 +93,19 @@ function keyPressed() {
   }
 
   if (keyCode == 40) {
-    keyIsDown = true;
+    gameState.keyIsDown = true;
   }
 }
 
 function keyReleased() {
   if (keyCode == 40) {
-    keyIsDown = false;
+    gameState.keyIsDown = false;
   }
 
   if (keyCode == 39) {
-    isRight = false;
+    gameState.isRight = false;
   } else if (keyCode == 37) {
-    isLeft = false;
+    gameState.isLeft = false;
   }
 }
 
@@ -120,14 +123,14 @@ function end() {
   clearBoard(nextElementBoard);
   clearBoard(board);
   gameState.isBlockElement = false;
-  isNextBlockElement = false;
-  
-  gameElementArr = []
+  gameState.isNextBlockElement = false;
+
+  gameElementArr = [];
   scoreValue = 0;
 
   animationControl.animationState = "idle";
   animationControl.speed = 4;
-  minSpeed = 4
+  minSpeed = 4;
 
   previousY = -1;
   isSuperEle = false;
@@ -137,7 +140,7 @@ function end() {
   blockElem = 0;
 
   addSpeedTime = 5;
-  
+
   gameState.isNextElTime = true;
 
   elementsArr.forEach((el) => {
@@ -160,11 +163,11 @@ function stop() {
 
 function restart() {
   gameState.isRestart = true;
-  end()
+  end();
 
   setTimeout(() => {
-    start()
- 
+    start();
+
     gameState.isRestart = false;
     loop();
   }, 1000);

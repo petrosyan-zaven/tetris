@@ -1,7 +1,8 @@
 const board = [];
 const nextElementBoard = [];
 const elementsArr = [];
-const elemTypes = ["line", "cub", "element_Z", "element_T", "super"];
+const elemTypes = ["line", "cub", "element_Z", "element_T","element_L","element_L",  "super"];
+// const elemTypes = ["element_L"];
 let removedLines = [];
 let gameElementArr = [];
 
@@ -64,11 +65,16 @@ const gameState = {
   isMoved: false,
   isPausa: false,
   isBlockElement: false,
+  isNextBlockElement:  false,
   isNextElTime: true,
   isRestart: false,
+  isRight: false,
+  isLeft:  false,
+  keyIsDown: false,
+  isKeyPressed: false,
 }
 
-let isNextBlockElement = false;
+// let gameState.isNextBlockElement = false;
 crateElements();
 
 let element = 0;
@@ -76,7 +82,6 @@ let element = 0;
 let scoreValue = 0;
 let topScore = getTopScore() ?? 0;
 
-let isKeyPressed = false;
 
 
 
@@ -88,9 +93,6 @@ let previousY = 0;
 gameElementArr.push(activElement, nextElement);
 
 
-let isRight = false;
-let isLeft = false;
-let keyIsDown = false;
 
 let isSuperEle = false;
 let sCount = 0;
@@ -101,53 +103,16 @@ let blockElem = 0;
 let addSpeedTime = 5;
 
 
-addScore();
+// addScore();
 
 
 
 
-// START FALLING ANIMATION
-function startFalling(board) {
-  // Save current board
-  fallSource = board.map((row) => [...row]);
 
-  animationControl.fallStep = 0;
-  animationControl.animationState = "falling";
-}
 
 let fallSource = [];
 
-function animateFalling(board) {
-  saveScore(scoreValue);
-  let maxSteps = removedLines.length;
 
-  animationControl.fallStep++;
-
-  let newBoard = Array.from({ length: board.length }, () =>
-    Array(board[0].length).fill(0),
-  );
-
-  for (let l = 0; l < board.length / 2; l++) {
-    // Skip deleted lines
-    if (removedLines.includes(l)) continue;
-
-    // Count deleted lines below
-    let shift = removedLines.filter((line) => line > l).length;
-
-    let destination = l + Math.min(animationControl.fallStep, shift);
-
-    // Normal element (2 board rows)
-    newBoard[destination * 2] = [...fallSource[l * 2]];
-    newBoard[destination * 2 + 1] = [...fallSource[l * 2 + 1]];
-  }
-
-  board.splice(0, board.length, ...newBoard);
-
-  if (animationControl.fallStep >= maxSteps) {
-    animationControl.animationState = "idle";
-    removedLines = [];
-  }
-}
 // CREATE BOARDS
 genBoard(
   gamePlayParams.mainMatrixWidth,
@@ -166,39 +131,13 @@ function setup() {
   frameRate(animationControl.speed);
 }
 
+
 // DRAW
 function draw() {
   background("#000")
   gameManagement();
 
-  if(scoreValue >= addSpeedTime) {
-    addSpeedTime += 5;
-    animationControl.speed += 2;
-  }
-  
-  // CHECK LINES WHEN ANIMATION IS IDLE
-  if (gameState.isNextElTime && animationControl.animationState === "idle") {
-    if (elementsArr[element].type === "super" && previousY >= 0) {
-      extraRemove(board);
-    } else if (elementsArr[element].type !== "super") {
-      removeLine(board);
-    }
-  }
-
-  if (animationControl.animationState === "clearing") {
-    animationControl.animationStep++;
-
-    if (animationControl.animationStep >= animationControl.clearDelay) {
-      startFalling(board);
-    }
-  } else if (animationControl.animationState === "falling") {
-    animationControl.animationStep++;
-
-    if (animationControl.animationStep >= animationControl.fallSpeed) {
-      animationControl.animationStep = 0;
-      animateFalling(board);
-    }
-  }
+gameAnimation()
 
   // RENDER
   renderGAme(board);

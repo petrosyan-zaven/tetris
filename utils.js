@@ -17,7 +17,6 @@ for (let i = 0; i < 30; i++) {
   }
 }
 
-
 const font = {
   G: ["111", "100", "101", "101", "111"],
   A: ["111", "101", "111", "101", "101"],
@@ -28,25 +27,23 @@ const font = {
   R: ["110", "101", "110", "101", "101"],
 };
 
-
-
 function showNexElement() {
   if (!gameState.isRestart) {
     let element = elementsArr[nextElement];
     let x = 5;
-    if (elementsArr[nextElement].type == "line") {
+    if (elementsArr[nextElement].type == "line" || elementsArr[nextElement].type == "element_J" || elementsArr[nextElement].type == "element_L") {
       x = 6;
     } else if (elementsArr[nextElement].type == "cub") {
       x = 4;
     }
 
-    let y = 2;
+    let y = 4;
 
     let nextElementDir = element.positions[element.type][0];
     let displayIndex =
       element.type === "super"
         ? gameSetings.sElIndex
-        : isNextBlockElement
+        : gameState.isNextBlockElement
           ? gameSetings.blockElIndex
           : gameSetings.elIndex;
 
@@ -72,14 +69,12 @@ function clearBoard(arr) {
 
 // RENDER GAME
 function renderGAme(board) {
-
   if (gameState.isEnd) {
-    showEnd()
+    showEnd();
   }
-  noStroke()
+  noStroke();
   for (let y = 0; y < gamePlayParams.mainMatrixHeight; y++) {
     for (let x = 0; x < gamePlayParams.mainMatrixWidth; x++) {
-
       if (board[y][x] == 1) {
         // fill("red");
         // stroke(0);
@@ -89,19 +84,24 @@ function renderGAme(board) {
         text(
           "◾",
           x * gamePlayParams.mainMatrixCellSize +
-          gamePlayParams.borderX / 2 - 10,
+            gamePlayParams.borderX / 2 -
+            10,
           y * gamePlayParams.mainMatrixCellSize +
-          gamePlayParams.borderX / 2 +
-          27,
+            gamePlayParams.borderX / 2 +
+            27,
         );
       } else if (board[y][x] == 2) {
-        fill("blue")
+        fill("blue");
         textSize(30);
-        text ("🧊",x * gamePlayParams.mainMatrixCellSize +
-          gamePlayParams.borderX / 2 - 10,
+        text(
+          "🧊",
+          x * gamePlayParams.mainMatrixCellSize +
+            gamePlayParams.borderX / 2 -
+            10,
           y * gamePlayParams.mainMatrixCellSize +
-          gamePlayParams.borderX / 2 +
-          27, )
+            gamePlayParams.borderX / 2 +
+            27,
+        );
       } else if (board[y][x] == 3) {
         fill("red");
       } else {
@@ -123,7 +123,7 @@ function renderGAme(board) {
     stroke(0);
   } else {
     noFill();
-    noStroke()
+    noStroke();
   }
 
   for (let y = 0; y < gamePlayParams.mainMatrixHeight; y += 2) {
@@ -141,7 +141,6 @@ function renderGAme(board) {
     for (let x = 0; x < gamePlayParams.secondMatrixHeight; x++) {
       noStroke();
 
-
       if (nextElementBoard[y][x] == 1) {
         fill("brown");
       } else if (nextElementBoard[y][x] == 2) {
@@ -154,8 +153,8 @@ function renderGAme(board) {
 
       rect(
         gamePlayParams.mainMatrixCellSize * board[0].length +
-        gamePlayParams.borderX +
-        x * gamePlayParams.secondMatrixCellSize,
+          gamePlayParams.borderX +
+          x * gamePlayParams.secondMatrixCellSize,
         y * gamePlayParams.secondMatrixCellSize + gamePlayParams.borderX / 2,
         gamePlayParams.secondMatrixCellSize,
       );
@@ -167,27 +166,29 @@ function renderGAme(board) {
   text(
     "score",
     gamePlayParams.mainMatrixCellSize * board[0].length +
-    gamePlayParams.borderX / 2 +
-    120,
+      gamePlayParams.borderX / 2 +
+      120,
     gamePlayParams.secondMatrixCellSize * gamePlayParams.secondMatrixHeight +
-    gamePlayParams.borderX,
-  )
+      gamePlayParams.borderX,
+  );
 
   text(
     "current    /       \n" + scoreValue,
     gamePlayParams.mainMatrixCellSize * board[0].length +
-    gamePlayParams.borderX / 2 +
-    30,
+      gamePlayParams.borderX / 2 +
+      30,
     gamePlayParams.secondMatrixCellSize * gamePlayParams.secondMatrixHeight +
-    gamePlayParams.borderX + 60,
+      gamePlayParams.borderX +
+      60,
   );
   text(
     "top \n" + topScore,
     gamePlayParams.mainMatrixCellSize * board[0].length +
-    gamePlayParams.borderX / 2 +
-    220,
+      gamePlayParams.borderX / 2 +
+      220,
     gamePlayParams.secondMatrixCellSize * gamePlayParams.secondMatrixHeight +
-    gamePlayParams.borderX + 60,
+      gamePlayParams.borderX +
+      60,
   );
 }
 
@@ -208,7 +209,6 @@ function crateElements() {
   }
 }
 
-
 //
 function saveScore(score) {
   if (score > topScore) {
@@ -224,8 +224,7 @@ function getTopScore() {
 
 //
 function showEnd() {
-
-  clearBoard(board)
+  clearBoard(board);
   function textToPoints(text, offsetX, offsetY) {
     const points = [];
     [...text].forEach((ch, i) => {
@@ -251,71 +250,6 @@ function showEnd() {
   gameOver.forEach(([x, y]) => {
     board[y][x] = 1;
   });
-
 }
-
-
-//
-
-function removeLine(board) {
-  if (animationControl.animationState !== "idle") return;
-
-  removedLines = [];
-
-  for (let y = board.length - 1; y >= 1; y -= 2) {
-    let count = 0;
-
-    for (let x = 0; x < board[y].length; x += 2) {
-      if (board[y][x] == 1) {
-        count += 2;
-      }
-    }
-
-    if (count === board[y].length) {
-      removedLines.push((y - 1) / 2);
-    }
-  }
-
-  if (removedLines.length > 0) {
-    // CLEAR COMPLETED LINES
-    removedLines.forEach((p) => {
-      addScore();
-
-      board[p * 2].fill(0);
-      board[p * 2 + 1].fill(0);
-    });
-
-    animationControl.animationState = "clearing";
-    animationControl.animationStep = 0;
-  }
-}
-
 
 ///
-
-
-// REMOVE COMPLETED LINES
-
-function extraRemove(board) {
-  if (animationControl.animationState !== "idle") return;
-  if(previousY <= 0) return
-  removedLines = [];
-
-  let p = Math.round(previousY / 2);
-
-  if (p >= 0 && p <= (board.length - 1) / 2) {
-    removedLines.push(p, p - 1);
-  }
-
-  if (removedLines.length >= 0) {
-    removedLines.forEach((p) => {
-      addScore();
-
-      board[p * 2].fill(0);
-      board[p * 2 + 1].fill(0);
-    });
-
-    animationControl.animationState = "clearing";
-    animationControl.animationStep = 0;
-  }
-}
