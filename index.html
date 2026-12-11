@@ -10,31 +10,164 @@
 </head>
 
 <body>
-    <div id="game-box" class="game-box">
-        <div class="buttons">
-            <div class="smol-btn-box">
-                <button id="res-btn" class="sBtn">res</button>
-                <button id="resetScore-btn" class="sBtn">r / s</button>
-                <button id="speedM-btn" class="sBtn">speed-</button>
-                <button id="speedP-btn" class="sBtn">speed+</button>
-                <button id="stop-btn" class="sBtn">stop</button>
-                <button id="start" class="sBtn">on/off</button>
+ 
+<div class="game-info" id="gameInfo">
 
+    <h1>🎮 Բարի գալուստ Tetris խաղ</h1>
+
+    <p class="intro">
+        Պատրա՞ստ ես փորձել քո արագությունը, տրամաբանությունն
+        ու ուշադրությունը։ Մինչև խաղը սկսելը ծանոթացիր
+        խաղի կանոններին և հատուկ հնարավորություններին։
+    </p>
+
+    <div class="section">
+        <h2>🧩 Խաղի կանոնները</h2>
+
+        <ul>
+            <li>Տեղադրիր ընկնող պատկերներն այնպես, որ լրացնես հորիզոնական տողերը։</li>
+            <li>Ամբողջությամբ լրացված յուրաքանչյուր տող ջնջվում է և քեզ տալիս 1 միավոր։</li>
+            <li>Փորձիր միաժամանակ լրացնել մի քանի տող՝ ավելի շատ միավորներ վաստակելու համար։</li>
+            <li>Հետևիր խաղադաշտին և թույլ մի՛ տուր, որ պատկերները հասնեն վերևի սահմանին։</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>❄️ Հատուկ տարրեր</h2>
+
+        <div class="special-item">
+            <div class="special-icon">🧊</div>
+            <div>
+                <h3>Սառույց</h3>
+                <p>
+                    Սառույցը սովորական պայմաններում չի ջնջվում,
+                    նույնիսկ եթե այն գտնվում է լրացված տողի մեջ։
+                    Այն հեռացնելու համար անհրաժեշտ է օգտագործել հատուկ տարր։
+                </p>
+            
             </div>
-            <div class="control-btn">
-                <div class="left">
-                    <button id="t-btn" class="trbl"></button>
-                    <button id="r-btn" class="trbl"></button>
-                    <button id="l-btn" class="trbl"></button>
-                    <button id="b-btn" class="trbl"></button>
-                </div>
-                <div class="right">
-                    <button id="space-btn"></button>
-                </div>
+        </div>
+
+        <div class="special-item">
+            <div class="special-icon">💣</div>
+            <div>
+                <h3>Սուպեր BOOM</h3>
+                <p>
+                    Հատուկ ուժ ունեցող տարր է, որը կարող է
+                    միանգամից ջնջել 2 տող և ոչնչացնել սառույցը։
+                    Խաղում նա տարբերվում է ։ Երբ տեսնես կճանաչես😁
+                </p>
             </div>
         </div>
     </div>
 
+    <div class="section">
+        <h2>🕹️ Խաղի կառավարում</h2>
+
+        <div class="controls">
+
+            <div class="control-item">
+                <div class="key">←</div>
+                <div class="control-text">
+                    <h3>Ձախ սլաք</h3>
+                    <p>Տեղափոխում է տարրը դեպի ձախ։</p>
+                </div>
+            </div>
+
+            <div class="control-item">
+                <div class="key">→</div>
+                <div class="control-text">
+                    <h3>Աջ սլաք</h3>
+                    <p>Տեղափոխում է տարրը դեպի աջ։</p>
+                </div>
+            </div>
+
+            <div class="control-item">
+                <div class="key">SPACE</div>
+                <div class="control-text">
+                    <h3>Space կոճակ</h3>
+                    <p>Փոխում է տարրի դիրքը և պայթեցնում հատուկ տարրը։</p>
+                </div>
+            </div>
+
+            <div class="control-item">
+                <div class="key">P</div>
+                <div class="control-text">
+                    <h3>Stop / Play</h3>
+                    <p>Կանգնեցնում է խաղը կամ վերսկսում այն։</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🏆 Միավորների համակարգ</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Գործողություն</th>
+                    <th>Միավոր</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1 տողի ջնջում</td>
+                    <td>+1</td>
+                </tr>
+                <tr>
+                    <td>2 տողի ջնջում</td>
+                    <td>+2</td>
+                </tr>
+                <tr>
+                    <td>3 տողի ջնջում</td>
+                    <td>+3</td>
+                </tr>
+                <tr>
+                    <td>4 տողի միաժամանակյա ջնջում</td>
+                    <td>Կրկնակի միավորներ</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="bonus">
+            ⭐ Հատուկ բոնուս․ 4 տող միաժամանակ ջնջելու դեպքում
+            ստանում ես կրկնակի միավորներ։
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>💡 Օգտակար խորհուրդներ</h2>
+
+        <div class="tips">
+            <ul>
+                <li>Նախապես մտածիր, թե որտեղ տեղադրել յուրաքանչյուր տարր։</li>
+                <li>Փորձիր հնարավորինս քիչ դատարկ տարածքներ թողնել։</li>
+                <li>Ուշադիր եղիր սառույցի դիրքին։</li>
+                <li>Խելամտորեն օգտագործիր սուպեր աստղը։</li>
+                <li>Օգտագործիր Space կոճակը ճիշտ պահին։</li>
+                <li>Հետևիր խաղի ընթացքին և անհրաժեշտության դեպքում
+                    օգտագործիր P կոճակը՝ դադար տալու համար։</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="start-message">
+        <h2>🚀 Պատրա՞ստ ես։</h2>
+        <p>
+            Լրացրու տողերը, օգտագործիր հատուկ ուժերը
+            և հավաքիր առավելագույն միավորները։
+        </p>
+        <h2>🏆 Հաջողություն խաղում։</h2>
+        <button id="yes">Այո</button>
+    </div>
+
+</div>
+
+
+    </div>
     <script src="elements.js"></script>
     <script src="controlFunctions.js"></script>
     <script src="utils.js"></script>
@@ -42,4 +175,4 @@
     <script src="script.js"></script>
 </body>
 
-</html>
+</html> 

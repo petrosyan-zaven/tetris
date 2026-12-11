@@ -1,43 +1,45 @@
 function gameAnimation() {
-    if(scoreValue >= addSpeedTime) {
-    addSpeedTime += 5;
-    animationControl.speed += 2;
+  if (scoreData.scoreValue >= scoreData.addSpeedTime) {
+    scoreData.addSpeedTime += 5;
+    animationControl.speed -= 2;
   }
-  
+
   // CHECK LINES WHEN ANIMATION IS IDLE
   if (gameState.isNextElTime && animationControl.animationState === "idle") {
-    if (elementsArr[element].type === "super" && previousY >= 0) {
-      extraRemove(board);
-    } else if (elementsArr[element].type !== "super") {
-      removeLine(board);
+    if (
+      elementData.elementsArr[elementData.element].type === "super" &&
+      elementData.previousY >= 0
+    ) {
+      extraRemove(gameBoards.main);
+    } else if (elementData.elementsArr[elementData.element].type !== "super") {
+      removeLine(gameBoards.main);
     }
   }
 
   if (animationControl.animationState === "clearing") {
     animationControl.animationStep++;
 
-    if (animationControl.animationStep >= animationControl.clearDelay) {
-      startFalling(board);
+    if (animationControl.animationStep >= animationControl.speed - 5) {
+      startFalling(gameBoards.main);
     }
   } else if (animationControl.animationState === "falling") {
     animationControl.animationStep++;
 
     if (animationControl.animationStep >= animationControl.fallSpeed) {
       animationControl.animationStep = 0;
-      animateFalling(board);
+      animateFalling(gameBoards.main);
     }
   }
-
-  
 }
-
 
 //
 
 function removeLine(board) {
+  
+  
   if (animationControl.animationState !== "idle") return;
 
-  removedLines = [];
+  animationControl.removedLines = [];
 
   for (let y = board.length - 1; y >= 1; y -= 2) {
     let count = 0;
@@ -49,13 +51,13 @@ function removeLine(board) {
     }
 
     if (count === board[y].length) {
-      removedLines.push((y - 1) / 2);
+      animationControl.removedLines.push((y - 1) / 2);
     }
   }
 
-  if (removedLines.length > 0) {
+  if (animationControl.removedLines.length > 0) {
     // CLEAR COMPLETED LINES
-    removedLines.forEach((p) => {
+    animationControl.removedLines.forEach((p) => {
       addScore();
 
       board[p * 2].fill(0);
@@ -67,25 +69,27 @@ function removeLine(board) {
   }
 }
 
-
 ///
-
 
 // REMOVE COMPLETED LINES
 
 function extraRemove(board) {
   if (animationControl.animationState !== "idle") return;
-  if(previousY <= 0) return
-  removedLines = [];
+  if (elementData.previousY <= 0) return;
+  animationControl.removedLines = [];
 
-  let p = Math.round(previousY / 2);
+  let p = Math.round(elementData.previousY / 2);
+  elementData.previousY = -1;
 
   if (p >= 0 && p <= (board.length - 1) / 2) {
-    removedLines.push(p, p - 1);
+    animationControl.removedLines.push(p);
+    if (p - 1 >= 0) {
+      animationControl.removedLines.push(p - 1);
+    }
   }
 
-  if (removedLines.length >= 0) {
-    removedLines.forEach((p) => {
+  if (animationControl.removedLines.length > 0) {
+    animationControl.removedLines.forEach((p) => {
       addScore();
 
       board[p * 2].fill(0);
@@ -98,8 +102,8 @@ function extraRemove(board) {
 }
 ///
 function animateFalling(board) {
-  saveScore(scoreValue);
-  let maxSteps = removedLines.length;
+  saveScore(scoreData.scoreValue);
+  let maxSteps = animationControl.removedLines.length;
 
   animationControl.fallStep++;
 
@@ -108,33 +112,27 @@ function animateFalling(board) {
   );
 
   for (let l = 0; l < board.length / 2; l++) {
-    // Skip deleted lines
-    if (removedLines.includes(l)) continue;
+    if (animationControl.removedLines.includes(l)) continue;
 
-    // Count deleted lines below
-    let shift = removedLines.filter((line) => line > l).length;
+    let shift = animationControl.removedLines.filter((line) => line > l).length;
 
     let destination = l + Math.min(animationControl.fallStep, shift);
 
-    // Normal element (2 board rows)
-    newBoard[destination * 2] = [...fallSource[l * 2]];
-    newBoard[destination * 2 + 1] = [...fallSource[l * 2 + 1]];
+    newBoard[destination * 2] = [...animationControl.fallSource[l * 2]];
+    newBoard[destination * 2 + 1] = [...animationControl.fallSource[l * 2 + 1]];
   }
 
   board.splice(0, board.length, ...newBoard);
 
   if (animationControl.fallStep >= maxSteps) {
     animationControl.animationState = "idle";
-    removedLines = [];
+    animationControl.removedLines = [];
   }
 }
 
-
-
 // START FALLING ANIMATION
 function startFalling(board) {
-    
-  fallSource = board.map((row) => [...row]);
+  animationControl.fallSource = board.map((row) => [...row]);
 
   animationControl.fallStep = 0;
   animationControl.animationState = "falling";

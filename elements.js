@@ -423,7 +423,7 @@ class Element {
   show() {
     for (let [dirX, dirY] of this.positions[this.type][this.positionIndex]) {
       if(dirY + this.y >= 0) {
-        board[this.y + dirY][this.x + dirX] = this.index;
+        gameBoards.main[this.y + dirY][this.x + dirX] = this.index;
       }
     }
   }
@@ -432,7 +432,7 @@ class Element {
     for (let [dirX, dirY] of this.positions[this.type][this.positionIndex]) {
       
       if( dirY + this.y >= 0) {
-         board[this.y + dirY][this.x + dirX] = 0;
+         gameBoards.main[this.y + dirY][this.x + dirX] = 0;
       }
       
      
@@ -458,9 +458,9 @@ class Element {
 
           if (
             newX < 0 ||
-            newX >= board[0].length ||
+            newX >= gameBoards.main[0].length ||
             newY < 0 ||
-            newY >= board.length
+            newY >= gameBoards.main.length
           ) {
             return false;
           }
@@ -472,7 +472,7 @@ class Element {
               this.x + oldDx === newX && this.y + oldDy === newY,
           );
 
-          return board[newY][newX] === 0 || isOldPosition;
+          return gameBoards.main[newY][newX] === 0 || isOldPosition;
         },
       );
 
@@ -485,27 +485,46 @@ class Element {
   }
 
   move() {
+    if (
+      !gameState.isOne ||
+      gameState.isEnd ||
+      gameState.isPausa ||
+      gameState.isRestart ||
+      animationControl.animationState !== "idle" ||
+      gameState.isNextElTime
+    ) {
+      return;
+    }
+
     this.canMove = true;
 
     for (let [dirX, dirY] of this.positions[this.type][this.positionIndex]) {
       let newX = this.x + dirX;
       let newY = this.y + dirY + 1;
 
-      if (newY >= board.length || newX < 0 || newX >= board[0].length) {
+      if (
+        newY >= gameBoards.main.length ||
+        newX < 0 ||
+        newX >= gameBoards.main[0].length
+      ) {
         if (this.type == "super") {
-          previousY = this.y;
+          elementData.previousY = this.y;
         }
         this.canMove = false;
         break;
+      }
+
+      if (newY < 0) {
+        continue;
       }
 
       let isOwnCell = this.positions[this.type][this.positionIndex].some(
         ([ownDx, ownDy]) => this.x + ownDx === newX && this.y + ownDy === newY,
       );
 
-      if (!isOwnCell && board[newY][newX] !== 0) {
+      if (!isOwnCell && gameBoards.main[newY][newX] !== 0) {
         if (this.type == "super") {
-          previousY = this.y;
+          elementData.previousY = this.y;
         }
         this.canMove = false;
         break;
@@ -513,19 +532,19 @@ class Element {
     }
 
     if (!this.canMove) {
-        gameState.isNextElTime = !gameState.isNextElTime;
-        let newElement = new Element(
+      gameState.isNextElTime = true;
+      let newElement = new Element(
         gameSetings.startX,
         gameSetings.startY,
         this.type,
         gameSetings.elIndex,
       );
       if (this.y <= 1) {
-        gameState.isEnd = !gameState.isEnd;
+        gameState.isEnd = true;
       }
 
       this.count++;
-      elementsArr.splice(element, 1, newElement);
+      elementData.elementsArr.splice(elementData.element, 1, newElement);
     }
 
     if (this.canMove) {
@@ -542,24 +561,23 @@ class Element {
 
       if (this.type == "super") {
         if (newX < 0) {
-          board[newY][this.x] = 0;
-          board[newY][this.x + 1] = 0;
-          board[newY + 1][this.x] = 0;
-          board[newY + 1][this.x + 1] = 0;
-          this.x = board[0].length - 2;
-        } else if (newX > board[0].length - 1) {
-          board[newY][this.x] = 0;
-          board[newY][this.x + 1] = 0;
-          board[newY + 1][this.x] = 0;
-          board[newY + 1][this.x + 1] = 0;
-          console.log(this.x);
+          gameBoards.main[newY][this.x] = 0;
+          gameBoards.main[newY][this.x + 1] = 0;
+          gameBoards.main[newY + 1][this.x] = 0;
+          gameBoards.main[newY + 1][this.x + 1] = 0;
+          this.x = gameBoards.main[0].length - 2;
+        } else if (newX > gameBoards.main[0].length - 1) {
+          gameBoards.main[newY][this.x] = 0;
+          gameBoards.main[newY][this.x + 1] = 0;
+          gameBoards.main[newY + 1][this.x] = 0;
+          gameBoards.main[newY + 1][this.x + 1] = 0;
 
-          this.x = board[0][0];
+          this.x = gameBoards.main[0][0];
         }
       } else if (
         newX < 0 ||
-        newX >= board[0].length ||
-        newY >= board.length ||
+        newX >= gameBoards.main[0].length ||
+        newY >= gameBoards.main.length ||
         newY < 1
       ) {
         return false;
@@ -569,7 +587,7 @@ class Element {
         ([ownDx, ownDy]) => this.x + ownDx === newX && this.y + ownDy === newY,
       );
 
-      if (!isOwnCell && board[newY][newX] !== 0) {
+      if (!isOwnCell && gameBoards.main[newY][newX] !== 0) {
         return false;
       }
     }
@@ -591,5 +609,9 @@ class Element {
       this.x += 2;
       this.show();
     }
+  }
+
+  down() {
+    this.move()
   }
 }

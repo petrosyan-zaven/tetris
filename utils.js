@@ -1,3 +1,4 @@
+//BOARD
 function genBoard(x, y, arr) {
   for (let i = 0; i < y; i++) {
     arr.push([]);
@@ -5,15 +6,6 @@ function genBoard(x, y, arr) {
     for (let j = 0; j < x; j++) {
       arr[i].push(0);
     }
-  }
-}
-let arr = [];
-
-for (let i = 0; i < 30; i++) {
-  arr.push([]);
-
-  for (let j = 0; j < 20; j++) {
-    arr[i].push(0);
   }
 }
 
@@ -29,11 +21,15 @@ const font = {
 
 function showNexElement() {
   if (!gameState.isRestart) {
-    let element = elementsArr[nextElement];
+    let element = elementData.elementsArr[elementData.nextElement];
     let x = 5;
-    if (elementsArr[nextElement].type == "line" || elementsArr[nextElement].type == "element_J" || elementsArr[nextElement].type == "element_L") {
+    if (
+      elementData.elementsArr[elementData.nextElement].type == "line" ||
+      elementData.elementsArr[elementData.nextElement].type == "element_J" ||
+      elementData.elementsArr[elementData.nextElement].type == "element_L"
+    ) {
       x = 6;
-    } else if (elementsArr[nextElement].type == "cub") {
+    } else if (elementData.elementsArr[elementData.nextElement].type == "cub") {
       x = 4;
     }
 
@@ -47,10 +43,10 @@ function showNexElement() {
           ? gameSetings.blockElIndex
           : gameSetings.elIndex;
 
-    clearBoard(nextElementBoard);
+    clearBoard(gameBoards.nextElement);
 
     for (let [dirX, dirY] of nextElementDir) {
-      nextElementBoard[y + dirY][x + dirX] = displayIndex;
+      gameBoards.nextElement[y + dirY][x + dirX] = displayIndex;
     }
   }
 }
@@ -69,45 +65,45 @@ function clearBoard(arr) {
 
 // RENDER GAME
 function renderGAme(board) {
+  
   if (gameState.isEnd) {
     showEnd();
   }
-  noStroke();
+ 
   for (let y = 0; y < gamePlayParams.mainMatrixHeight; y++) {
     for (let x = 0; x < gamePlayParams.mainMatrixWidth; x++) {
       if (board[y][x] == 1) {
-        // fill("red");
-        // stroke(0);
 
-        textSize(35);
+        // textSize(35);
         fill("#54484887");
-        text(
-          "◾",
-          x * gamePlayParams.mainMatrixCellSize +
-            gamePlayParams.borderX / 2 -
-            10,
-          y * gamePlayParams.mainMatrixCellSize +
-            gamePlayParams.borderX / 2 +
-            27,
-        );
+        // text(
+        //   "◾",
+        //   x * gamePlayParams.mainMatrixCellSize +
+        //     gamePlayParams.borderX / 2 -
+        //     5,
+        //   y * gamePlayParams.mainMatrixCellSize +
+        //     gamePlayParams.borderX / 2 +
+        //     25,
+        // );
       } else if (board[y][x] == 2) {
-        fill("blue");
-        textSize(30);
-        text(
-          "🧊",
-          x * gamePlayParams.mainMatrixCellSize +
-            gamePlayParams.borderX / 2 -
-            10,
-          y * gamePlayParams.mainMatrixCellSize +
-            gamePlayParams.borderX / 2 +
-            27,
-        );
+        
+        // textSize(35);
+        fill("#05050587");
+        // text(
+        //   "🧊",
+        //   x * gamePlayParams.mainMatrixCellSize +
+        //     gamePlayParams.borderX / 2 -
+        //     5,
+        //   y * gamePlayParams.mainMatrixCellSize +
+        //     gamePlayParams.borderX / 2 +
+        //     25,
+        // );
       } else if (board[y][x] == 3) {
-        fill("red");
+        fill(random(255),random(255),random(255));
       } else {
         fill("#acacac");
       }
-
+      noStroke();
       rect(
         x * gamePlayParams.mainMatrixCellSize + gamePlayParams.borderX / 2,
         y * gamePlayParams.mainMatrixCellSize + gamePlayParams.borderX / 2,
@@ -118,14 +114,15 @@ function renderGAme(board) {
   }
 
   // BOARD GRID
-  if (!gameState.isEnd) {
-    noFill();
+  // if (!gameState.isEnd) {
+  //   noFill();
+  //   stroke(0);
+  // } else {
+  //   noFill();
+  //  noStroke();
+  // }
+  noFill();
     stroke(0);
-  } else {
-    noFill();
-    noStroke();
-  }
-
   for (let y = 0; y < gamePlayParams.mainMatrixHeight; y += 2) {
     for (let x = 0; x < gamePlayParams.mainMatrixWidth; x += 2) {
       rect(
@@ -139,18 +136,18 @@ function renderGAme(board) {
 
   for (let y = 0; y < gamePlayParams.secondMatrixWidth; y++) {
     for (let x = 0; x < gamePlayParams.secondMatrixHeight; x++) {
-      noStroke();
+     
 
-      if (nextElementBoard[y][x] == 1) {
+      if (gameBoards.nextElement[y][x] == 1) {
         fill("brown");
-      } else if (nextElementBoard[y][x] == 2) {
-        fill("iceblue");
-      } else if (nextElementBoard[y][x] == 3) {
+      } else if (gameBoards.nextElement[y][x] == 2) {
+        fill("#347ad5");
+      } else if (gameBoards.nextElement[y][x] == 3) {
         fill("red");
       } else {
         fill("#acacac");
       }
-
+      noStroke();
       rect(
         gamePlayParams.mainMatrixCellSize * board[0].length +
           gamePlayParams.borderX +
@@ -173,7 +170,7 @@ function renderGAme(board) {
   );
 
   text(
-    "current    /       \n" + scoreValue,
+    "current  /\n" + scoreData.scoreValue,
     gamePlayParams.mainMatrixCellSize * board[0].length +
       gamePlayParams.borderX / 2 +
       30,
@@ -182,7 +179,7 @@ function renderGAme(board) {
       60,
   );
   text(
-    "top \n" + topScore,
+    "top \n" + scoreData.topScore,
     gamePlayParams.mainMatrixCellSize * board[0].length +
       gamePlayParams.borderX / 2 +
       220,
@@ -193,27 +190,88 @@ function renderGAme(board) {
 }
 
 function addScore() {
-  scoreValue++;
+  if(animationControl.removedLines.length >= 4) {
+    scoreData.scoreValue += 2;
+  }else {
+    scoreData.scoreValue++;
+  }
+
 }
 
 // CREATE ELEMENTS
 function crateElements() {
-  for (let i in elemTypes) {
+  for (let i in elementData.elemTypes) {
     let element = new Element(
       gameSetings.startX,
       gameSetings.startY,
-      elemTypes[i],
+      elementData.elemTypes[i],
       gameSetings.elIndex,
     );
-    elementsArr.push(element);
+    elementData.elementsArr.push(element);
   }
 }
 
 //
+function choseElement() {
+  elementData.sCount++;
+  elementData.elCount++;
+
+  if (gameState.isNextBlockElement) {
+    const promotedElem =
+      elementData.elementsArr[elementData.gameElementArr[0]];
+    if (promotedElem && promotedElem.type !== "super") {
+      promotedElem.index = gameSetings.blockElIndex;
+    }
+    gameState.isNextBlockElement = false;
+  }
+
+  const upcomingActiveType =
+    elementData.elementsArr[elementData.gameElementArr[0]]?.type;
+
+  let nextElem;
+
+  do {
+    nextElem = Math.floor(Math.random() * elementData.elementsArr.length);
+  } while (
+    elementData.elementsArr[nextElem].type === "super" &&
+    (elementData.sCount < 5 || upcomingActiveType === "super")
+  );
+
+  if (elementData.elementsArr[nextElem].type === "super") {
+    elementData.sCount = 0;
+  }
+
+  if (
+    gameState.isBlockElement &&
+    nextElem === elementData.blockElem &&
+    elementData.elementsArr[nextElem].type !== "super"
+  ) {
+    gameState.isBlockElement = false;
+    gameState.isNextBlockElement = true;
+  }
+
+  elementData.gameElementArr.unshift(nextElem);
+  elementData.gameElementArr.pop();
+
+  if (elementData.elCount > 6 && !gameState.isBlockElement) {
+    elementData.elCount = 0;
+    makeElementBlock();
+  }
+}
+
+function makeElementBlock() {
+  elementData.blockElem = Math.floor(
+    Math.random() * (elementData.elemTypes.length - 2),
+  );
+  gameState.isBlockElement = true;
+}
+// SCORE
+
+
 function saveScore(score) {
-  if (score > topScore) {
-    topScore = score;
-    localStorage.setItem("topScore", topScore);
+  if (score > scoreData.topScore) {
+    scoreData.topScore = score;
+    localStorage.setItem("topScore", scoreData.topScore);
   }
 }
 
@@ -222,9 +280,24 @@ function getTopScore() {
   return topScore;
 }
 
+/// END
+
+function checkEnd() {
+  if (gameState.isEnd) {
+    noLoop();
+    saveScore(scoreData.scoreValue);
+    return;
+  }
+
+  if (!gameState.isRestart) {
+    elementData.elementsArr[elementData.element].move();
+  }
+}
+///
+
 //
 function showEnd() {
-  clearBoard(board);
+  clearBoard(gameBoards.main);
   function textToPoints(text, offsetX, offsetY) {
     const points = [];
     [...text].forEach((ch, i) => {
@@ -240,15 +313,15 @@ function showEnd() {
   const textWidth = 4 * 4 - 1;
   const textHeight = 5 + 2 + 5;
 
-  const startX = Math.floor((board[0].length - textWidth) / 2);
-  const startY = Math.floor((board.length - textHeight) / 2);
+  const startX = Math.floor((gameBoards.main[0].length - textWidth) / 2);
+  const startY = Math.floor((gameBoards.main.length - textHeight) / 2);
 
   const gameOver = [
     ...textToPoints("GAME", startX, startY),
     ...textToPoints("OVER", startX, startY + 7),
   ];
   gameOver.forEach(([x, y]) => {
-    board[y][x] = 1;
+    gameBoards.main[y][x] = 1;
   });
 }
 
