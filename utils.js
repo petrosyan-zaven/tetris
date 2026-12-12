@@ -88,7 +88,7 @@ function renderGAme(board) {
       } else if (board[y][x] == 2) {
         
         // textSize(35);
-        fill("#05050587");
+        fill("#2d7ebc87");
         // text(
         //   "🧊",
         //   x * gamePlayParams.mainMatrixCellSize +
