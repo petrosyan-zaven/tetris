@@ -24,16 +24,15 @@ function showNexElement() {
     let element = elementData.elementsArr[elementData.nextElement];
     let x = 5;
     if (
-      elementData.elementsArr[elementData.nextElement].type == "line" ||
-      elementData.elementsArr[elementData.nextElement].type == "element_J" ||
-      elementData.elementsArr[elementData.nextElement].type == "element_L"
+      elementData.elementsArr[elementData.nextElement].type == "line"
+
     ) {
       x = 6;
     } else if (elementData.elementsArr[elementData.nextElement].type == "cub") {
       x = 4;
     }
 
-    let y = 4;
+    let y = 3;
 
     let nextElementDir = element.positions[element.type][0];
     let displayIndex =
@@ -74,30 +73,12 @@ function renderGAme(board) {
     for (let x = 0; x < gamePlayParams.mainMatrixWidth; x++) {
       if (board[y][x] == 1) {
 
-        // textSize(35);
         fill("#54484887");
-        // text(
-        //   "◾",
-        //   x * gamePlayParams.mainMatrixCellSize +
-        //     gamePlayParams.borderX / 2 -
-        //     5,
-        //   y * gamePlayParams.mainMatrixCellSize +
-        //     gamePlayParams.borderX / 2 +
-        //     25,
-        // );
+
       } else if (board[y][x] == 2) {
         
-        // textSize(35);
         fill("#2d7ebc87");
-        // text(
-        //   "🧊",
-        //   x * gamePlayParams.mainMatrixCellSize +
-        //     gamePlayParams.borderX / 2 -
-        //     5,
-        //   y * gamePlayParams.mainMatrixCellSize +
-        //     gamePlayParams.borderX / 2 +
-        //     25,
-        // );
+
       } else if (board[y][x] == 3) {
         fill(random(255),random(255),random(255));
       } else {
@@ -106,29 +87,19 @@ function renderGAme(board) {
       noStroke();
       rect(
         x * gamePlayParams.mainMatrixCellSize + gamePlayParams.borderX / 2,
-        y * gamePlayParams.mainMatrixCellSize + gamePlayParams.borderX / 2,
-        gamePlayParams.mainMatrixCellSize,
+        y * gamePlayParams.mainMatrixCellSize  +  gamePlayParams.borderY / 2,
         gamePlayParams.mainMatrixCellSize,
       );
     }
   }
 
-  // BOARD GRID
-  // if (!gameState.isEnd) {
-  //   noFill();
-  //   stroke(0);
-  // } else {
-  //   noFill();
-  //  noStroke();
-  // }
   noFill();
     stroke(0);
   for (let y = 0; y < gamePlayParams.mainMatrixHeight; y += 2) {
     for (let x = 0; x < gamePlayParams.mainMatrixWidth; x += 2) {
       rect(
         x * gamePlayParams.mainMatrixCellSize + gamePlayParams.borderX / 2,
-        y * gamePlayParams.mainMatrixCellSize + gamePlayParams.borderX / 2,
-        gamePlayParams.mainMatrixCellSize * 2,
+        y * gamePlayParams.mainMatrixCellSize + gamePlayParams.borderY / 2,
         gamePlayParams.mainMatrixCellSize * 2,
       );
     }
@@ -152,7 +123,7 @@ function renderGAme(board) {
         gamePlayParams.mainMatrixCellSize * board[0].length +
           gamePlayParams.borderX +
           x * gamePlayParams.secondMatrixCellSize,
-        y * gamePlayParams.secondMatrixCellSize + gamePlayParams.borderX / 2,
+        y * gamePlayParams.secondMatrixCellSize + gamePlayParams.borderY / 2,
         gamePlayParams.secondMatrixCellSize,
       );
     }

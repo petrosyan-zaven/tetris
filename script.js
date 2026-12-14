@@ -2,10 +2,10 @@ const gameBoards = {
   main: [],
   nextElement: [],
 };
-let s = (window.innerHeight * 2.1 ) / 100 +3
+
 const gamePlayParams = {
   borderX: 80,
-  borderY: 30,
+  borderY: 20,
 
   mainMatrixWidth: 24,
   mainMatrixHeight: 40,
@@ -19,7 +19,7 @@ const gamePlayParams = {
   
   secondMatrixCellSize: 15,
 
-  buttondsPart: 100,
+  buttondsPart: 30,
 
   get mainDisplayWidth() {
     return (
@@ -40,7 +40,6 @@ const gamePlayParams = {
     return this.mainDisplayHeight + this.borderY + this.buttondsPart;
   },
 };
-console.log((window.innerHeight * 2 ) / 100  + 3);
 
 const gameSetings = {
   startX: 12,
@@ -89,7 +88,7 @@ const elementData = {
     "element_Z",
     "element_T",
     "element_L",
-    "element_L",
+    "element_J",
     "super",
   ],
 
